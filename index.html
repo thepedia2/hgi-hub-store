@@ -39,6 +39,10 @@
     @media (max-width:480px){.hero-art .banner-dots{bottom:9px}}
     .hero-art{min-height:0;align-self:start}.hero-art .banner-slider{height:auto;min-height:0;aspect-ratio:1920 / 810}.hero-art .banner-slide{height:100%}.hero-art .banner-visual img{object-fit:contain;background:transparent}
     .hero-art{min-height:320px;align-self:stretch}.hero-art .banner-slider{min-height:320px}.hero-art .banner-visual img{object-fit:contain;background:oklch(8% .04 164)}
+    /* Hero typography: crisp display face for the promise, quiet readable face for support copy. */
+    :root{--display:"Aptos Display","Segoe UI Variable","Segoe UI",ui-sans-serif,sans-serif;--body:"Aptos","Segoe UI",system-ui,sans-serif}
+    .hero h1{font-family:var(--display);font-weight:800;line-height:.98;letter-spacing:-.055em}
+    .hero p{font-family:var(--body);font-size:15px;font-weight:450;line-height:1.65;letter-spacing:.005em;max-width:510px}
     @media (min-width:481px) and (max-width:800px){.hero-art{min-height:270px}.hero-art .banner-slider{min-height:270px}}
     @media (max-width:480px){.hero-art{min-height:190px}.hero-art .banner-slider{min-height:190px}}
     /* Final polish: keep controls consistent and let content breathe at every width. */
@@ -220,6 +224,11 @@
 }
 </style>
 
+  <style>
+    /* Final hero type lock: keeps the promise distinct from the supporting copy. */
+    .hero h1{font-family:"Aptos Display","Segoe UI Variable","Segoe UI",ui-sans-serif,sans-serif!important;font-weight:800!important;line-height:.98!important;letter-spacing:-.055em!important}
+    .hero p{font-family:"Aptos","Segoe UI",system-ui,sans-serif!important;font-size:15px!important;font-weight:450!important;line-height:1.62!important;letter-spacing:.005em!important}
+  </style>
 </head>
 <body>
   <header class="topbar shell" data-od-id="site-header"><div class="brand" data-od-id="brand"><div class="brand-mark"><img src="profile.png.png" width="1254" height="1254" alt="Logo HGI Hub"></div><div><div class="eyebrow">Halo, member!</div><div class="brand-name">HGI Hub</div></div></div><div class="status"><span style="transform: translate(3px, 0px);"><i class="dot"></i> Online</span><button class="avatar-trigger" data-od-id="profile-trigger" aria-label="Buka profil pengguna" onclick="openProfile()">◌</button></div></header>
