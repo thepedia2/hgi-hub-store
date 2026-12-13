@@ -1534,4 +1534,166 @@ window.submitSellForm = function(event) {
     window.setTimeout(hideLoader, 5200);
   })();
 </script>
+<style>
+  /* Online profile control: keep account access behind the green icon. */
+  .status .dot {
+    display: inline-block;
+    animation: onlinePulse 1.8s ease-in-out infinite;
+  }
+
+  .online-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .avatar-trigger {
+    color: var(--accent) !important;
+    animation: profileGlow 2.2s ease-in-out infinite;
+  }
+
+  .avatar-trigger svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @keyframes onlinePulse {
+    0%, 100% { transform: scale(1); opacity: .72; }
+    50% { transform: scale(1.45); opacity: 1; }
+  }
+
+  @keyframes profileGlow {
+    0%, 100% { box-shadow: 0 0 0 rgba(0, 255, 150, 0); }
+    50% { box-shadow: 0 0 18px color-mix(in oklch, var(--accent) 48%, transparent); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .status .dot,
+    .avatar-trigger { animation: none; }
+  }
+</style>
+<script>
+  (function () {
+    const randomUsername = () => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let value = 'HGI_';
+      for (let i = 0; i < 6; i++) value += chars[Math.floor(Math.random() * chars.length)];
+      return value;
+    };
+
+    const previousRenderAccount = window.renderAccount;
+    if (typeof previousRenderAccount === 'function') {
+      window.renderAccount = function (profile) {
+        if (profile && !profile.username) {
+          profile.username = randomUsername();
+          localStorage.setItem('hgiHubProfile', JSON.stringify(profile));
+        }
+        previousRenderAccount(profile);
+        const identity = document.querySelector('#profileContent .profile-summary strong');
+        if (identity && profile.username) identity.textContent = profile.username + ' · ' + profile.email;
+      };
+      renderAccount = window.renderAccount;
+    }
+
+    window.renderAuth = function () {
+      const pending = getPending();
+      if (pending && pending.code) {
+        document.getElementById('profileTitle').textContent = 'Verifikasi email';
+        profileContent.innerHTML = '<p class="form-note">Masukkan kode verifikasi untuk mengaktifkan akun <strong>' + escapeHtml(pending.username) + '</strong>.</p><div id="profileMessage" class="form-message" role="status" aria-live="polite"></div><form class="profile-form" onsubmit="verifyRegistration(event)"><label>Kode verifikasi email<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456" required></label><button class="primary" type="submit">Verifikasi &amp; Masuk</button></form><p class="form-note">Mode demo: kode verifikasi Anda adalah <strong>' + escapeHtml(pending.code) + '</strong>.</p>';
+        return;
+      }
+
+      document.getElementById('profileTitle').textContent = 'Daftar di sini';
+      profileContent.innerHTML = '<div class="profile-kicker"><span class="section-note">Buat akun member baru</span><span class="profile-level">Akun gratis</span></div><div id="profileMessage" class="form-message" role="status" aria-live="polite"></div><form class="profile-form" onsubmit="saveProfile(event)"><label>Email<input name="email" type="email" autocomplete="email" placeholder="nama@email.com" required></label><label>Nomor HP<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" pattern="[0-9+() -]{8,}" required></label><label>Password<input name="password" type="password" autocomplete="new-password" minlength="6" placeholder="Minimal 6 karakter" required></label><button class="primary" type="submit">Daftar &amp; Verifikasi Email</button></form><p class="form-note">Username akan dibuat otomatis setelah verifikasi.</p>';
+    };
+    renderAuth = window.renderAuth;
+
+    window.saveProfile = async function (event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const username = randomUsername();
+      showMessage('profileMessage', 'Menyimpan akun dan mengirim kode verifikasi…');
+      try {
+        const response = await fetch(api + '/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.email.value.trim(), phone: form.phone.value.trim(), password: form.password.value }) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Pendaftaran gagal.');
+        localStorage.setItem('hgiHubPendingRegistration', JSON.stringify({ email: form.email.value.trim().toLowerCase(), phone: form.phone.value.trim(), password: form.password.value, username, code: data.devCode || '' }));
+        profileAuthView = 'verify';
+        renderProfile();
+      } catch (error) {
+        showMessage('profileMessage', error.message);
+      }
+    };
+    saveProfile = window.saveProfile;
+
+    window.verifyRegistration = async function (event) {
+      event.preventDefault();
+      const pending = getPending();
+      if (!pending) return renderProfile('register');
+      showMessage('profileMessage', 'Memverifikasi akun…');
+      try {
+        const response = await fetch(api + '/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: pending.email, code: event.currentTarget.code.value.trim() }) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Verifikasi gagal.');
+        const profile = { ...data.user, username: pending.username || randomUsername(), phone: pending.phone, verified: true, transactions: data.user.transactions || [] };
+        localStorage.setItem('hgiHubProfile', JSON.stringify(profile));
+        localStorage.setItem('hgiHubSession', profile.email);
+        localStorage.removeItem('hgiHubPendingRegistration');
+        renderProfile();
+      } catch (error) {
+        showMessage('profileMessage', error.message);
+      }
+    };
+    verifyRegistration = window.verifyRegistration;
+  })();
+</script>
+<script>
+  (function () {
+    const ensureGuestProfile = () => {
+      let profile = getProfile();
+      if (!profile) {
+        const username = 'HGI_' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        profile = { username, email: username.toLowerCase() + '@guest.hgi', phone: '', verified: true, transactions: [] };
+        localStorage.setItem('hgiHubProfile', JSON.stringify(profile));
+        localStorage.setItem('hgiHubSession', profile.email);
+      } else if (!profile.username) {
+        profile.username = 'HGI_' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        localStorage.setItem('hgiHubProfile', JSON.stringify(profile));
+      }
+      if (localStorage.getItem('hgiHubSession') !== profile.email) {
+        localStorage.setItem('hgiHubSession', profile.email);
+      }
+      return profile;
+    };
+
+    const previousRenderProfile = window.renderProfile;
+    if (typeof previousRenderProfile === 'function') {
+      window.renderProfile = function () {
+        ensureGuestProfile();
+        previousRenderProfile();
+      };
+      renderProfile = window.renderProfile;
+    }
+
+    window.openProfile = function () {
+      ensureGuestProfile();
+      renderProfile();
+      profileBackdrop.classList.remove('hidden');
+    };
+    openProfile = window.openProfile;
+
+    window.renderAuth = function () {
+      ensureGuestProfile();
+      renderProfile();
+    };
+    renderAuth = window.renderAuth;
+  })();
+</script>
 </body></html>
