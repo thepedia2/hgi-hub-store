@@ -90,7 +90,7 @@
  @media(max-width:480px){html{background:var(--bg)}body{background:transparent !important}body:before{content:"";position:fixed;inset:0;background:linear-gradient(oklch(12% .045 164 / .45),oklch(12% .045 164 / .60)),url('/profile.png-2.png') center 80px/100vw auto no-repeat;z-index:-1;pointer-events:none}}
  @media(max-width:480px){.sell-panel{background:linear-gradient(110deg,oklch(16% .06 164 / .45),oklch(20% .07 164 / .35)) !important}}
 .wa-float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25D366;border:0;display:grid;place-items:center;box-shadow:0 8px 24px #0007;z-index:10}.wa-float img{width:32px;height:32px;object-fit:contain}.wa-online{position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid var(--bg);box-shadow:0 0 8px #22c55e}
-@media(min-width:801px){.wa-float{right:calc((100vw - 1180px)/2 + 24px);bottom:24px}}
+@media(min-width:801px){.wa-float{right:max(20px,calc((100vw - 900px)/2 + 20px));bottom:24px}}
 @media(max-width:480px){.wa-float{right:12px;bottom:80px}}
 .hero p{color:#fff !important;font-weight:800 !important}
 </style>
@@ -160,6 +160,15 @@
   border-radius:50%;
   background:var(--surface-2);
   font-size:15px;
+  overflow:hidden;
+}
+
+.demo-activity-avatar img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  border-radius:inherit;
 }
 
 .demo-activity-copy{
@@ -228,12 +237,97 @@
     /* Final hero type lock: keeps the promise distinct from the supporting copy. */
     .hero h1{font-family:"Aptos Display","Segoe UI Variable","Segoe UI",ui-sans-serif,sans-serif!important;font-weight:800!important;line-height:.98!important;letter-spacing:-.055em!important}
     .hero p{font-family:"Aptos","Segoe UI",system-ui,sans-serif!important;font-size:15px!important;font-weight:450!important;line-height:1.62!important;letter-spacing:.005em!important}
+    .price-rail-section{padding:18px 0 34px;min-width:0}.price-rail-head{margin-bottom:12px}.price-rail{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:4px 4px 14px;scroll-snap-type:x proximity;scrollbar-color:rgba(255,255,255,.65) var(--surface);scrollbar-width:thin;-webkit-overflow-scrolling:touch}.price-rail::-webkit-scrollbar-thumb{background:rgba(255,255,255,.7);border-radius:10px}.price-rail:focus-visible{outline:3px solid var(--warning);outline-offset:4px;border-radius:12px}.price-tile{flex:0 0 158px;scroll-snap-align:start;border:1px solid var(--border);border-radius:14px;background:linear-gradient(150deg,var(--surface),oklch(14% .045 164));padding:10px;transition:transform .2s ease,border-color .2s ease;min-width:0}.price-tile:hover{transform:translateY(-3px);border-color:var(--accent)}.price-tile-media{height:112px;border-radius:10px;background:radial-gradient(circle at 45% 20%,oklch(48% .16 160 / .6),transparent 62%),oklch(10% .04 164);display:grid;place-items:center;overflow:hidden}.price-tile-media img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 10px #0008)}.price-tile-copy{display:grid;gap:2px;padding:10px 2px 2px}.price-tile-copy span{font-size:10px;color:var(--muted);letter-spacing:.12em;font-weight:800}.price-tile-copy strong{font:800 21px/1 var(--display);letter-spacing:-.04em}.price-tile-copy b{font-size:13px;color:var(--accent);margin-top:4px;white-space:nowrap}@media(max-width:480px){.price-rail-section{padding:12px 0 24px}.price-rail-head{align-items:start;gap:10px}.price-rail-head .section-note{max-width:112px;text-align:right;font-size:10px}.price-tile{flex-basis:142px}.price-tile-media{height:98px}.price-tile-copy strong{font-size:19px}}
+  </style>
+  <style>
+    /* First-load HGI Hub loader: visual-only, removed after the page is ready. */
+    .site-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(oklch(8% .04 164 / .92), oklch(8% .04 164 / .96)),
+        url('profile.png-2.png') center / min(760px, 100vw) auto no-repeat;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+
+    .site-loader--hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .site-loader__content {
+      display: grid;
+      justify-items: center;
+      gap: 18px;
+      color: var(--fg);
+    }
+
+    .site-loader__logo {
+      width: clamp(84px, 14vw, 132px);
+      height: clamp(84px, 14vw, 132px);
+      object-fit: contain;
+      border-radius: 26px;
+      filter: drop-shadow(0 0 24px oklch(78% .19 157 / .35));
+      animation: siteLoaderPulse 1.35s ease-in-out infinite;
+    }
+
+    .site-loader__label {
+      color: var(--accent);
+      font: 900 12px/1 var(--body);
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .site-loader__dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .site-loader__dots i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: siteLoaderDot 1s ease-in-out infinite;
+    }
+
+    .site-loader__dots i:nth-child(2) { animation-delay: .14s; }
+    .site-loader__dots i:nth-child(3) { animation-delay: .28s; }
+
+    @keyframes siteLoaderPulse {
+      0%, 100% { transform: scale(.96); opacity: .78; }
+      50% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes siteLoaderDot {
+      0%, 100% { transform: translateY(0); opacity: .35; }
+      50% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-loader,
+      .site-loader__logo,
+      .site-loader__dots i { animation: none; transition: none; }
+    }
   </style>
 </head>
 <body>
+  <div id="siteLoader" class="site-loader" role="status" aria-label="Memuat HGI Hub">
+    <div class="site-loader__content">
+      <img class="site-loader__logo" src="profile.png.png" width="1254" height="1254" alt="Logo HGI Hub">
+      <div class="site-loader__label">HGI Hub</div>
+      <div class="site-loader__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div>
   <header class="topbar shell" data-od-id="site-header"><div class="brand" data-od-id="brand"><div class="brand-mark"><img src="profile.png.png" width="1254" height="1254" alt="Logo HGI Hub"></div><div><div class="eyebrow">Halo, member!</div><div class="brand-name">HGI Hub</div></div></div><div class="status"><span style="transform: translate(3px, 0px);"><i class="dot"></i> Online</span><button class="avatar-trigger" data-od-id="profile-trigger" aria-label="Buka profil pengguna" onclick="openProfile()">◌</button></div></header>
   <main class="shell">
-    <section class="hero" data-od-id="hero" style="transform: translate(-4px, 4px); margin-top: 33px;"><div><div class="eyebrow"><p className="font-bold"></p>Top Up Game HGI</div><h1>Top Up Game HGI<br><em>kebutuhan game dengan mudah.</em></h1><p style="font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 300; border-width: 0px; width: 363.125px; height: 44px;">Top Up Game HGI
+    <section class="hero" data-od-id="hero" style="transform: translate(-4px, 4px); margin-top: 33px;"><div><div class="eyebrow"><p className="font-bold"></p>Top Up Game HGI Top Up Game HGI</div><h1><br><em>kebutuhan game dengan mudah.</em></h1><p style="font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 300; border-width: 0px; width: 363.125px; height: 44px;">Top Up Game HGI
 Pilih produk, tentukan jumlah, dan pesan dengan mudah melalui WhatsApp. Proses cepat dengan layanan yang responsif.</p><div class="hero-actions"><a class="primary" data-od-id="hero-browse" href="#products">Lihat Produk</a><button class="secondary" data-od-id="hero-help" onclick="openModal('Pusat Bantuan')"><img class="wa-icon" src="whatsapp.png" width="64" height="64" alt="">Tanya Admin →</button></div></div><div class="hero-art" data-image-slot="hero" data-image-source="higgs-games.png:user-provided-asset" aria-label="Logo Higgs Games" style="transform: translate(69px, 263px); font-size: 14px; font-weight: 500; border-radius: 0px; width: 276.875px; height: 116.297px; margin: 1px; padding-top: 1px;"><div class="chip-orbit"><img class="game-logo" src="higgs-games.png" width="1254" height="1254" alt="Logo Higgs Games"></div><div class="float-badge"><b>Transaksi aman</b><span>Ready setiap hari · 24/7</span></div></div></section>
 </section><section class="payment-partners" aria-label="Partner transaksi"><div class="payment-partners-title"><span></span><strong>💳 PARTNER TRANSAKSI</strong><span></span></div><div class="payment-partners-grid"><div class="payment-partner"><img src="bca.png" alt="myBCA"><strong>Transfer BANK</strong></div><div class="payment-partner"><img src="dana.png" alt="DANA"><strong>DANA</strong></div><div class="payment-partner"><img src="ovo.png" alt="OVO"><strong>OVO</strong></div><div class="payment-partner"><img src="qris.png" alt="QRIS"><strong>QRIS</strong></div></div></section><div class="search-row" data-od-id="search-area"
 <div class="search-row" data-od-id="search-area" style="transform: translate(-1px, 22px);"><input id="search" class="search" aria-label="Cari produk" placeholder="Cari chip, nominal, atau toko..." oninput="filterProducts(this.value)"><button class="primary" data-od-id="search-button" onclick="filterProducts(document.getElementById('search').value)">Cari</button></div>
@@ -243,9 +337,38 @@ Pilih produk, tentukan jumlah, dan pesan dengan mudah melalui WhatsApp. Proses c
       <article class="card" data-name="500m voucher hgi kucing 30 ribu" data-type="chip" data-nominal="30000" data-image-slot="card-500m" data-image-source="kucing.png:user-provided-asset" data-od-id="product-chip-10m"><div class="card-media has-image"><img class="product-logo" src="kucing.png" width="1086" height="1448" alt="Logo voucher HGI Kandang Kucing"><span class="tag">HEMAT</span></div><h3>500M Voucher HGI (KUCING)</h3><div class="meta">Bonus saldo · stok aman</div><div class="price"><strong>Rp 30.000</strong><span class="meta">★ 4.8</span></div><button class="secondary" aria-label="Lihat detail 500M Voucher HGI Kucing" onclick="openModal('500M Voucher HGI (KUCING)')">Lihat Detail →</button></article>
       <article class="card" data-name="1b voucher hgi zeus 58 ribu" data-type="chip" data-nominal="58000" data-image-slot="card-1b" data-image-source="zeus.png:user-provided-asset" data-od-id="product-chip-25m"><div class="card-media has-image"><img class="product-logo" src="zeus.png" width="1084" height="1451" alt="Logo voucher HGI Zeus"><span class="tag">CEPAT</span></div><h3>1B Voucher HGI (ZEUS)</h3><div class="meta">Dikirim &lt; 1 menit</div><div class="price"><strong>Rp 58.000</strong><span class="meta">★ 4.9</span></div><button class="secondary" aria-label="Lihat detail 1B Voucher HGI Zeus" onclick="openModal('1B Voucher HGI (ZEUS)')">Lihat Detail →</button></article>
       <article class="card" data-name="2.5b voucher hgi zeus kucing 145 ribu" data-type="voucher" data-nominal="145000" data-image-slot="card-2-5b" data-image-source="zeus.png+kucing.png:user-provided-assets" data-od-id="product-voucher"><div class="card-media has-image combo-media"><img class="product-logo" src="zeus.png" width="1084" height="1451" alt="Logo Zeus"><img class="product-logo" src="kucing.png" width="1086" height="1448" alt="Logo Kandang Kucing"><span class="tag">BARU</span></div><h3>100M-10B++</h3><div class="meta">Kode digital · instant</div><div class="price"><strong>Rp ---.---</strong><span class="meta">★ 4.7</span></div><button class="secondary" aria-label="Lihat detail 100M-10B++" onclick="openModal('100M-10B++')">Lihat Detail →</button></article>
+      <article class="card" data-name="100m paket hemat hu 8 ribu" data-type="seller" data-nominal="8000" data-image-slot="package-100m" data-image-source="hu.png:user-provided-asset" data-od-id="product-package-100m"><div class="card-media has-image"><img class="product-logo" src="hu.png" width="1085" height="1450" alt="Logo paket HU 100M"><span class="tag">PAKET HEMAT</span></div><h3>100M Paket Hemat (HU)</h3><div class="meta">Kategori Lainnya · stok terbaru</div><div class="price"><strong>Rp 8.000</strong></div><button class="secondary" aria-label="Pesan sekarang 100M Paket Hemat HU" onclick="openModal('100M Paket Hemat (HU)')">Pesan Sekarang →</button></article>
+      <article class="card" data-name="500m paket hemat kucing 30 ribu" data-type="seller" data-nominal="30000" data-image-slot="package-500m" data-image-source="kucing.png:user-provided-asset" data-od-id="product-package-500m"><div class="card-media has-image"><img class="product-logo" src="kucing.png" width="1086" height="1448" alt="Logo paket Kucing 500M"><span class="tag">PAKET HEMAT</span></div><h3>500M Paket Hemat (KUCING)</h3><div class="meta">Kategori Lainnya · stok terbaru</div><div class="price"><strong>Rp 30.000</strong></div><button class="secondary" aria-label="Pesan sekarang 500M Paket Hemat Kucing" onclick="openModal('500M Paket Hemat (KUCING)')">Pesan Sekarang →</button></article>
+      <article class="card" data-name="1b paket hemat zeus 58 ribu" data-type="seller" data-nominal="58000" data-image-slot="package-1b" data-image-source="zeus.png:user-provided-asset" data-od-id="product-package-1b"><div class="card-media has-image"><img class="product-logo" src="zeus.png" width="1084" height="1451" alt="Logo paket Zeus 1B"><span class="tag">PAKET HEMAT</span></div><h3>1B Paket Hemat (ZEUS)</h3><div class="meta">Kategori Lainnya · stok terbaru</div><div class="price"><strong>Rp 58.000</strong></div><button class="secondary" aria-label="Pesan sekarang 1B Paket Hemat Zeus" onclick="openModal('1B Paket Hemat (ZEUS)')">Pesan Sekarang →</button></article>
+      <article class="card" data-name="2b paket hemat zeus 116 ribu" data-type="seller" data-nominal="116000" data-image-slot="package-2b" data-image-source="zeus.png:user-provided-asset" data-od-id="product-package-2b"><div class="card-media has-image"><img class="product-logo" src="zeus.png" width="1084" height="1451" alt="Logo paket Zeus 2B"><span class="tag">PAKET HEMAT</span></div><h3>2B Paket Hemat (ZEUS)</h3><div class="meta">Kategori Lainnya · stok terbaru</div><div class="price"><strong>Rp 116.000</strong></div><button class="secondary" aria-label="Pesan sekarang 2B Paket Hemat Zeus" onclick="openModal('2B Paket Hemat (ZEUS)')">Pesan Sekarang →</button></article>
+      <article class="card" data-name="3b paket hemat zeus 174 ribu" data-type="seller" data-nominal="174000" data-image-slot="package-3b" data-image-source="zeus.png:user-provided-asset" data-od-id="product-package-3b"><div class="card-media has-image"><img class="product-logo" src="zeus.png" width="1084" height="1451" alt="Logo paket Zeus 3B"><span class="tag">PAKET HEMAT</span></div><h3>3B Paket Hemat (ZEUS)</h3><div class="meta">Kategori Lainnya · stok terbaru</div><div class="price"><strong>Rp 174.000</strong></div><button class="secondary" aria-label="Pesan sekarang 3B Paket Hemat Zeus" onclick="openModal('3B Paket Hemat (ZEUS)')">Pesan Sekarang →</button></article>
+      <article class="card" data-name="4b paket hemat zeus 232 ribu" data-type="seller" data-nominal="232000" data-image-slot="package-4b" data-image-source="zeus.png:user-provided-asset" data-od-id="product-package-4b"><div class="card-media has-image"><img class="product-logo" src="zeus.png" width="1084" height="1451" alt="Logo paket Zeus 4B"><span class="tag">PAKET HEMAT</span></div><h3>4B Paket Hemat (ZEUS)</h3><div class="meta">Kategori Lainnya · stok terbaru</div><div class="price"><strong>Rp 232.000</strong></div><button class="secondary" aria-label="Pesan sekarang 4B Paket Hemat Zeus" onclick="openModal('4B Paket Hemat (ZEUS)')">Pesan Sekarang →</button></article>
+      <article class="card" data-name="5b paket hemat zeus 290 ribu" data-type="seller" data-nominal="290000" data-image-slot="package-5b" data-image-source="zeus.png:user-provided-asset" data-od-id="product-package-5b"><div class="card-media has-image"><img class="product-logo" src="zeus.png" width="1084" height="1451" alt="Logo paket Zeus 5B"><span class="tag">PAKET HEMAT</span></div><h3>5B Paket Hemat (ZEUS)</h3><div class="meta">Kategori Lainnya · stok terbaru</div><div class="price"><strong>Rp 290.000</strong></div><button class="secondary" aria-label="Pesan sekarang 5B Paket Hemat Zeus" onclick="openModal('5B Paket Hemat (ZEUS)')">Pesan Sekarang →</button></article>
+      <article class="card" data-name="6b paket hemat zeus 348 ribu" data-type="seller" data-nominal="348000" data-image-slot="package-6b" data-image-source="zeus.png:user-provided-asset" data-od-id="product-package-6b"><div class="card-media has-image"><img class="product-logo" src="zeus.png" width="1084" height="1451" alt="Logo paket Zeus 6B"><span class="tag">PAKET HEMAT</span></div><h3>6B Paket Hemat (ZEUS)</h3><div class="meta">Kategori Lainnya · stok terbaru</div><div class="price"><strong>Rp 348.000</strong></div><button class="secondary" aria-label="Pesan sekarang 6B Paket Hemat Zeus" onclick="openModal('6B Paket Hemat (ZEUS)')">Pesan Sekarang →</button></article>
+      <article class="card" data-name="7b paket hemat zeus 406 ribu" data-type="seller" data-nominal="406000" data-image-slot="package-7b" data-image-source="zeus.png:user-provided-asset" data-od-id="product-package-7b"><div class="card-media has-image"><img class="product-logo" src="zeus.png" width="1084" height="1451" alt="Logo paket Zeus 7B"><span class="tag">PAKET HEMAT</span></div><h3>7B Paket Hemat (ZEUS)</h3><div class="meta">Kategori Lainnya · stok terbaru</div><div class="price"><strong>Rp 406.000</strong></div><button class="secondary" aria-label="Pesan sekarang 7B Paket Hemat Zeus" onclick="openModal('7B Paket Hemat (ZEUS)')">Pesan Sekarang →</button></article>
+      <article class="card" data-name="8b paket hemat zeus 464 ribu" data-type="seller" data-nominal="464000" data-image-slot="package-8b" data-image-source="zeus.png:user-provided-asset" data-od-id="product-package-8b"><div class="card-media has-image"><img class="product-logo" src="zeus.png" width="1084" height="1451" alt="Logo paket Zeus 8B"><span class="tag">PAKET HEMAT</span></div><h3>8B Paket Hemat (ZEUS)</h3><div class="meta">Kategori Lainnya · stok terbaru</div><div class="price"><strong>Rp 464.000</strong></div><button class="secondary" aria-label="Pesan sekarang 8B Paket Hemat Zeus" onclick="openModal('8B Paket Hemat (ZEUS)')">Pesan Sekarang →</button></article>
+      <article class="card" data-name="9b paket hemat zeus 522 ribu" data-type="seller" data-nominal="522000" data-image-slot="package-9b" data-image-source="zeus.png:user-provided-asset" data-od-id="product-package-9b"><div class="card-media has-image"><img class="product-logo" src="zeus.png" width="1084" height="1451" alt="Logo paket Zeus 9B"><span class="tag">PAKET HEMAT</span></div><h3>9B Paket Hemat (ZEUS)</h3><div class="meta">Kategori Lainnya · stok terbaru</div><div class="price"><strong>Rp 522.000</strong></div><button class="secondary" aria-label="Pesan sekarang 9B Paket Hemat Zeus" onclick="openModal('9B Paket Hemat (ZEUS)')">Pesan Sekarang →</button></article>
+      <article class="card" data-name="10b paket hemat zeus 580 ribu" data-type="seller" data-nominal="580000" data-image-slot="package-10b" data-image-source="zeus.png:user-provided-asset" data-od-id="product-package-10b"><div class="card-media has-image"><img class="product-logo" src="zeus.png" width="1084" height="1451" alt="Logo paket Zeus 10B"><span class="tag">PAKET HEMAT</span></div><h3>10B Paket Hemat (ZEUS)</h3><div class="meta">Kategori Lainnya · stok terbaru</div><div class="price"><strong>Rp 580.000</strong></div><button class="secondary" aria-label="Pesan sekarang 10B Paket Hemat Zeus" onclick="openModal('10B Paket Hemat (ZEUS)')">Pesan Sekarang →</button></article>
     </div>
     
     <div id="emptyState" class="empty-state hidden" role="status"><strong>Produk tidak ditemukan</strong><span>Coba kata kunci lain atau pilih kategori Semua Produk.</span></div></section>
+    <section class="price-rail-section" data-od-id="price-rail" aria-labelledby="price-rail-title">
+      <div class="section-head price-rail-head"><div><div class="eyebrow">Paket hemat</div><h2 class="section-title" id="price-rail-title">Paket Hemat</h2></div><span class="section-note">Geser ke kanan untuk melihat semua</span></div>
+      <div class="price-rail" tabindex="0" role="region" aria-label="Daftar harga chip HGI yang dapat digeser">
+        <article class="price-tile" data-od-id="price-tile-hu-100m"><div class="price-tile-media"><img src="hu.png" width="1085" height="1450" alt="Logo HU 100M"></div><div class="price-tile-copy"><span>HU</span><strong>100M</strong><b>Rp 8.000</b></div></article>
+        <article class="price-tile" data-od-id="price-tile-kucing-500m"><div class="price-tile-media"><img src="kucing.png" width="1086" height="1448" alt="Logo Kucing 500M"></div><div class="price-tile-copy"><span>KUCING</span><strong>500M</strong><b>Rp 30.000</b></div></article>
+        <article class="price-tile" data-od-id="price-tile-zeus-1b"><div class="price-tile-media"><img src="zeus.png" width="1084" height="1451" alt="Logo Zeus 1B"></div><div class="price-tile-copy"><span>ZEUS</span><strong>1B</strong><b>Rp 58.000</b></div></article>
+        <article class="price-tile" data-od-id="price-tile-zeus-2b"><div class="price-tile-media"><img src="zeus.png" width="1084" height="1451" alt="Logo Zeus 2B"></div><div class="price-tile-copy"><span>ZEUS</span><strong>2B</strong><b>Rp 116.000</b></div></article>
+        <article class="price-tile" data-od-id="price-tile-zeus-3b"><div class="price-tile-media"><img src="zeus.png" width="1084" height="1451" alt="Logo Zeus 3B"></div><div class="price-tile-copy"><span>ZEUS</span><strong>3B</strong><b>Rp 174.000</b></div></article>
+        <article class="price-tile" data-od-id="price-tile-zeus-4b"><div class="price-tile-media"><img src="zeus.png" width="1084" height="1451" alt="Logo Zeus 4B"></div><div class="price-tile-copy"><span>ZEUS</span><strong>4B</strong><b>Rp 232.000</b></div></article>
+        <article class="price-tile" data-od-id="price-tile-zeus-5b"><div class="price-tile-media"><img src="zeus.png" width="1084" height="1451" alt="Logo Zeus 5B"></div><div class="price-tile-copy"><span>ZEUS</span><strong>5B</strong><b>Rp 290.000</b></div></article>
+        <article class="price-tile" data-od-id="price-tile-zeus-6b"><div class="price-tile-media"><img src="zeus.png" width="1084" height="1451" alt="Logo Zeus 6B"></div><div class="price-tile-copy"><span>ZEUS</span><strong>6B</strong><b>Rp 348.000</b></div></article>
+        <article class="price-tile" data-od-id="price-tile-zeus-7b"><div class="price-tile-media"><img src="zeus.png" width="1084" height="1451" alt="Logo Zeus 7B"></div><div class="price-tile-copy"><span>ZEUS</span><strong>7B</strong><b>Rp 406.000</b></div></article>
+        <article class="price-tile" data-od-id="price-tile-zeus-8b"><div class="price-tile-media"><img src="zeus.png" width="1084" height="1451" alt="Logo Zeus 8B"></div><div class="price-tile-copy"><span>ZEUS</span><strong>8B</strong><b>Rp 464.000</b></div></article>
+        <article class="price-tile" data-od-id="price-tile-zeus-9b"><div class="price-tile-media"><img src="zeus.png" width="1084" height="1451" alt="Logo Zeus 9B"></div><div class="price-tile-copy"><span>ZEUS</span><strong>9B</strong><b>Rp 522.000</b></div></article>
+        <article class="price-tile" data-od-id="price-tile-zeus-10b"><div class="price-tile-media"><img src="zeus.png" width="1084" height="1451" alt="Logo Zeus 10B"></div><div class="price-tile-copy"><span>ZEUS</span><strong>10B</strong><b>Rp 580.000</b></div></article>
+      </div>
+    </section>
     <section class="trust" data-od-id="trust-strip"><div class="trust-item"><b>⚡ Proses kilat</b><span>Pesanan masuk otomatis dan diproses dalam hitungan detik.</span></div><div class="trust-item"><b style="color: rgb(34, 197, 94);">◈ Admin online</b><span>Butuh bantuan? Chat langsung untuk cek stok dan status.</span></div><div class="trust-item"><b>✓ Jaminan aman</b><span>Detail harga transparan, tanpa biaya tersembunyi.</span></div></section>
     <section class="sell-panel" data-od-id="sell-chip" style="transform: translate(1px, -29px);"><div class="sell-copy"><div class="eyebrow" style="font-family: Helvetica, Arial, sans-serif;">Layanan penjualan</div><h2 style="font-family: Georgia, serif;">Bongkar HGI di Sini</h2><p style="font-family: Georgia, serif; font-weight: 700;">Jual chip HGI dengan proses yang jelas dan transparan. Isi data penjualan dengan lengkap, lalu kirim melalui WhatsApp Admin HGI Hub untuk pengecekan dan konfirmasi.
 
@@ -285,28 +408,32 @@ Pilih produk, tentukan jumlah, dan pesan dengan mudah melalui WhatsApp. Proses c
       const maxQuantityFor=name=>name.includes('(HU)')?5:(name.includes('(KUCING)')&&!name.includes('ZEUS')?2:99);
       const priceFor=(name,quantity,priceText)=>{if(name.includes('(HU)'))return [0,8000,15000,20000,25000,30000][quantity]||null;if(name.includes('(KUCING)')&&!name.includes('ZEUS'))return [0,30000,58000][quantity]||null;const unitPrice=Number(priceText.replace(/\D/g,''))||0;return unitPrice?unitPrice*quantity:null};
       const is17BPackage=cart=>cart['100M Voucher HGI (HU)']===2&&cart['500M Voucher HGI (KUCING)']===1&&cart['1B Voucher HGI (ZEUS)']===1;
+      const is2Hu1KucingPackage=cart=>cart['100M Voucher HGI (HU)']===2&&cart['500M Voucher HGI (KUCING)']===1&&(cart['1B Voucher HGI (ZEUS)']||0)===0;
       window.openModal=function(name){
         // Guest checkout: product orders do not require login or registration.
         originalOpenModal(name);
         window.hgiCurrentProduct=name;
-        const productCard=[...document.querySelectorAll('.card')].find(card=>card.querySelector('h3')?.textContent.trim()===name);
+        const productCard=[...document.querySelectorAll('.card,.price-tile')].find(card=>card.querySelector('h3')?.textContent.trim()===name||card.dataset.orderName===name);
         const modalRoot=document.querySelector('#modalBackdrop .modal');
         const modalCopy=document.getElementById('modalCopy');
         const primary=modalRoot?.querySelector('.primary');
         if(!modalRoot||!modalCopy||!primary)return;
         modalRoot.querySelector('.order-builder')?.remove();
         if(productCard){
-          const priceText=productCard.querySelector('.price strong')?.textContent.trim()||'Harga dikonfirmasi admin';
+          const priceText=productCard.querySelector('.price strong')?.textContent.trim()||productCard.dataset.price||'Harga dikonfirmasi admin';
           const allOrderProducts=[
   {name:'100M Voucher HGI (HU)',label:'HU · 100M',price:'Rp 8.000'},
   {name:'500M Voucher HGI (KUCING)',label:'Kucing · 500M',price:'Rp 30.000'},
   {name:'1B Voucher HGI (ZEUS)',label:'Zeus · 1B',price:'Rp 58.000'}
 ];
 
+const packageOrder = !allOrderProducts.some(item => item.name === name)
+  ? [{name, label:name.replace(' Paket Hemat',''), price:priceText}]
+  : [];
 const orderProducts =
   name === '100M-10B++'
     ? allOrderProducts
-    : allOrderProducts.filter(item => item.name === name);window.hgiOrderCart={};orderProducts.forEach(item=>{window.hgiOrderCart[item.name]=item.name===name?1:0});
+    : (allOrderProducts.filter(item => item.name === name).length ? allOrderProducts.filter(item => item.name === name) : packageOrder);window.hgiOrderCart={};orderProducts.forEach(item=>{window.hgiOrderCart[item.name]=item.name===name?1:0});
           const builder=document.createElement('div');
           builder.className='order-builder';
           builder.innerHTML='<div class="order-catalog" aria-label="Pilih produk order">'+orderProducts.map(item=>'<div class="order-item" data-product="'+item.name+'"><div><b>'+item.label+'</b><small>'+item.price+'</small></div><div class="order-qty"><button type="button" data-cart-action="minus" aria-label="Kurangi '+item.label+'">−</button><output>0</output><button type="button" data-cart-action="plus" aria-label="Tambah '+item.label+'">+</button></div></div>').join('')+'</div><label>ID game penerima<input id="orderGameId" type="text" minlength="3" placeholder="Masukkan ID game" required></label><label>Nickname di game<input id="orderNickname" type="text" minlength="2" placeholder="Masukkan nickname game" required></label><label>Metode pembayaran<select id="orderPayment" required><option value="">Pilih metode pembayaran</option><option>Transfer Bank</option><option>DANA</option><option>OVO</option><option>GoPay</option><option>ShopeePay</option><option>LinkAja</option></select></label><div class="order-summary order-total"><span>Total harga</span><strong id="orderTotal">-</strong></div>';
@@ -390,6 +517,8 @@ const updateCart=()=>{
 
     if(is17BPackage(window.hgiOrderCart)){
       total=99000;
+    }else if(is2Hu1KucingPackage(window.hgiOrderCart)){
+      total=41000;
     }
   }
 
@@ -435,8 +564,8 @@ updateCart();
         const message=document.getElementById('modalCopy');
         if(!items.length){message.textContent='Tambahkan minimal satu produk dengan tombol +.';return}
         if(!gameId||gameId.length<3||!nickname||nickname.length<2||!payment){message.textContent='Lengkapi ID game, nickname, dan metode pembayaran dengan benar.';return}
-        const lines=is17BPackage(window.hgiOrderCart)?'- Paket 1,7B: 2 HU + 1 Kucing + 1 Zeus = Rp99.000':items.map(([product,quantity])=>{const card=[...document.querySelectorAll('.card')].find(item=>item.querySelector('h3')?.textContent.trim()===product),price=card?.querySelector('.price strong')?.textContent.trim()||'Menunggu konfirmasi admin',totalValue=priceFor(product,quantity,price),total=totalValue?new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(totalValue):'Dikonfirmasi admin';return '- '+product+' x '+quantity+' = '+total}).join('\n');
-        const grandTotal=items.reduce((sum,[product,quantity])=>{const card=[...document.querySelectorAll('.card')].find(item=>item.querySelector('h3')?.textContent.trim()===product),price=card?.querySelector('.price strong')?.textContent.trim()||'',value=priceFor(product,quantity,price);return sum+(value||0)},0),finalTotal=is17BPackage(window.hgiOrderCart)?99000:grandTotal,text='Halo Admin HGI Hub, saya ingin order beberapa produk.\n\n'+lines+'\n\nTotal harga: '+(finalTotal?new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(finalTotal):'Dikonfirmasi admin')+'\nID game penerima: '+gameId+'\nNickname di game: '+nickname+'\nMetode pembayaran: '+payment+'\n\nMohon dibantu cek stok dan proses pembayaran.';
+        const lines=is17BPackage(window.hgiOrderCart)?'- Paket 1,7B: 2 HU + 1 Kucing + 1 Zeus = Rp99.000':items.map(([product,quantity])=>{const card=[...document.querySelectorAll('.card,.price-tile')].find(item=>item.querySelector('h3')?.textContent.trim()===product||item.dataset.orderName===product),price=card?.querySelector('.price strong')?.textContent.trim()||card?.dataset.price||'Menunggu konfirmasi admin',totalValue=priceFor(product,quantity,price),total=totalValue?new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(totalValue):'Dikonfirmasi admin';return '- '+product+' x '+quantity+' = '+total}).join('\n');
+        const grandTotal=items.reduce((sum,[product,quantity])=>{const card=[...document.querySelectorAll('.card,.price-tile')].find(item=>item.querySelector('h3')?.textContent.trim()===product||item.dataset.orderName===product),price=card?.querySelector('.price strong')?.textContent.trim()||card?.dataset.price||'',value=priceFor(product,quantity,price);return sum+(value||0)},0),finalTotal=is17BPackage(window.hgiOrderCart)?99000:grandTotal,text='Halo Admin HGI Hub, saya ingin order beberapa produk.\n\n'+lines+'\n\nTotal harga: '+(finalTotal?new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(finalTotal):'Dikonfirmasi admin')+'\nID game penerima: '+gameId+'\nNickname di game: '+nickname+'\nMetode pembayaran: '+payment+'\n\nMohon dibantu cek stok dan proses pembayaran.';
         message.textContent='Pesanan siap dikirim ke WhatsApp.';
 const whatsappText='```'+text+'```';
 window.location.href = whatsappLink(whatsappText);
@@ -450,14 +579,14 @@ window.location.href = whatsappLink(whatsappText);
     if(!categorySection) return;
 
     const items = [
-      ['**14**','1 HU','Rp8.000','baru saja'],
-      ['Din*','1 Kucing','Rp30.000','1 menit lalu'],
-      ['B**u','1 Zeus','Rp58.000','2 menit lalu'],
-      ['Sa*s*','1 HU + 1 Kucing','Rp35.000','3 menit lalu'],
-      ['R**i','1 Zeus + 1 Kucing','Rp88.000','4 menit lalu'],
-      ['9987***','2 HU + 1 Kucing','Rp47.000','5 menit lalu'],
-      ['t**an','1 HU + 1 Zeus','Rp66.000','6 menit lalu']
-      ['t**an','1 Zeus + 4 HU ','Rp82.000','1 menit lalu']
+      ['Bayu','1 HU','Rp8.000','baru saja','11098234'],
+      ['Dinda','1 Kucing','Rp30.000','1 menit lalu','22974108'],
+      ['Bima','1 Zeus','Rp58.000','2 menit lalu','34180527'],
+      ['Salsa','1 HU + 1 Kucing','Rp35.000','3 menit lalu','45821096'],
+      ['Rani','1 Zeus + 1 Kucing','Rp88.000','4 menit lalu','57033641'],
+      ['Nadia','2 HU + 1 Kucing','Rp41.000','5 menit lalu','69842175'],
+      ['Fajar','1 HU + 1 Zeus','Rp66.000','6 menit lalu','78150429'],
+      ['Tania','1 Zeus + 4 HU','Rp82.000','7 menit lalu','89421763']
     ];
 
     let index = 0;
@@ -478,7 +607,7 @@ window.location.href = whatsappLink(whatsappText);
   '</div>' +
 
   '<div class="demo-activity-order">' +
-    '<div class="demo-activity-avatar">👤</div>' +
+    '<div class="demo-activity-avatar"><img src="profile.png.png" width="1254" height="1254" alt="Profil pengguna"></div>' +
     '<div class="demo-activity-copy"></div>' +
     '<div class="demo-activity-price"></div>' +
     '<div class="demo-activity-time"></div>' +
@@ -491,7 +620,7 @@ window.location.href = whatsappLink(whatsappText);
 
   panel.querySelector('.demo-activity-copy').innerHTML =
     '<strong>' + item[0] + '</strong>' +
-    '<span>memesan ' + item[1] + '</span>';
+    '<span>memesan ' + item[1] + ' · ID ' + item[4] + '</span>';
 
   panel.querySelector('.demo-activity-price').textContent = item[2];
 
@@ -505,6 +634,45 @@ window.location.href = whatsappLink(whatsappText);
 
   })();
 </script>
+<style>
+  /* Mobile Chrome: keep hero copy, actions, and banner in normal flow. */
+  @media (max-width: 480px) {
+    .hero {
+      min-height: 0 !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+
+    .hero > div:first-child {
+      min-width: 0;
+    }
+
+    .hero h1::before,
+    .hero h1::after {
+      white-space: normal !important;
+      font-size: clamp(27px, 7.5vw, 35px) !important;
+      line-height: .98 !important;
+    }
+
+    .hero p {
+      width: auto !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      margin-bottom: 14px !important;
+    }
+
+    .hero-actions {
+      position: relative !important;
+      z-index: 2;
+      margin-bottom: 2px;
+    }
+
+    .hero-art {
+      margin-top: 12px !important;
+    }
+  }
+</style>
   <script>
     (function(){const profileButton=document.querySelector('.avatar-trigger');if(profileButton)profileButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 20c.7-3.5 3-5.3 6.5-5.3s5.8 1.8 6.5 5.3"></path></svg>'})();
   </script>
@@ -600,7 +768,7 @@ window.location.href = whatsappLink(whatsappText);
       '500M Voucher HGI (KUCING)':'KUCING',
       '1B Voucher HGI (ZEUS)':'ZEUS'
     };
-    const productSummary=cart=>Object.entries(cart||{}).filter(([,quantity])=>quantity>0).sort(([a],[b])=>({ '1B Voucher HGI (ZEUS)':1,'500M Voucher HGI (KUCING)':2,'100M Voucher HGI (HU)':3 }[a]||99)-({ '1B Voucher HGI (ZEUS)':1,'500M Voucher HGI (KUCING)':2,'100M Voucher HGI (HU)':3 }[b]||99)).map(([product,quantity])=>`${quantity}${({ '1B Voucher HGI (ZEUS)':'Ze','500M Voucher HGI (KUCING)':'Ku','100M Voucher HGI (HU)':'Hu' }[product]||product)}`).join(', ');
+    const productSummary=cart=>Object.entries(cart||{}).filter(([,quantity])=>quantity>0).sort(([a],[b])=>({ '1B Voucher HGI (ZEUS)':1,'500M Voucher HGI (KUCING)':2,'100M Voucher HGI (HU)':3 }[a]||99)-({ '1B Voucher HGI (ZEUS)':1,'500M Voucher HGI (KUCING)':2,'100M Voucher HGI (HU)':3 }[b]||99)).map(([product,quantity])=>{const packageName=product.match(/^(\d+(?:\.\d+)?B) Paket Hemat \(([^)]+)\)$/);if(packageName)return (quantity>1?quantity+' x ':'')+packageName[1]+' Paket Hemat ('+packageName[2]+')';const label=({'1B Voucher HGI (ZEUS)':'ZEUS','500M Voucher HGI (KUCING)':'KUCING','100M Voucher HGI (HU)':'HU'}[product]||product);return quantity+' '+label}).join(', ');
     const totalLabel=(cart,package17B)=>{if(package17B)return '1.7B';const totalM=(cart['100M Voucher HGI (HU)']||0)*100+(cart['500M Voucher HGI (KUCING)']||0)*500+(cart['1B Voucher HGI (ZEUS)']||0)*1000;if(totalM>=1000)return `${(totalM/1000).toFixed(1).replace(/\.0$/,'')}B`;return `${totalM}M`};
 const sendToAdmin=text=>{
   window.location.href='https://web.whatsapp.com/send?phone=6288707646282&text='+encodeURIComponent(whatsappText);
@@ -640,6 +808,11 @@ const package17B =
   cart['100M Voucher HGI (HU)'] === 2 &&
   cart['500M Voucher HGI (KUCING)'] === 1 &&
   cart['1B Voucher HGI (ZEUS)'] === 1;
+
+const package2HU1Kucing =
+  cart['100M Voucher HGI (HU)'] === 2 &&
+  cart['500M Voucher HGI (KUCING)'] === 1 &&
+  (cart['1B Voucher HGI (ZEUS)'] || 0) === 0;
 
 const priceTable = {
   100: 8000,
@@ -684,8 +857,8 @@ const priceForOrder = name =>
     : name.includes('(KUCING)') && !name.includes('ZEUS')
       ? [0,30000,58000][cart[name]] || 0
       : (Number(
-          ([...document.querySelectorAll('.card')]
-            .find(card => card.querySelector('h3')?.textContent.trim() === name)
+          ([...document.querySelectorAll('.card,.price-tile')]
+            .find(card => card.querySelector('h3')?.textContent.trim() === name || card.dataset.orderName === name)
             ?.querySelector('.price strong')?.textContent || '')
             .replace(/\D/g,'')
         ) || 0) * cart[name];
@@ -695,6 +868,8 @@ const finalTotal =
     ? (priceTable[totalM] || 0)
     : package17B
       ? 99000
+      : package2HU1Kucing
+        ? 41000
       : items.reduce(
           (sum,[product]) => sum + priceForOrder(product),
           0
@@ -730,7 +905,7 @@ const whatsappText =
   '━━━━━━━━━━━━━━━━━━━━\n\n' +
 
   '*' + String.fromCodePoint(0x26A1) + ' ID TRX    :* #' + transactionCode() + '\n' +
-  '*' + String.fromCodePoint(0x1F48E) + ' PRODUK    :* ' + totalLabel(cart,package17B) + ' (' + productSummary(cart) + ')\n' +
+  '*' + String.fromCodePoint(0x1F48E) + ' PRODUK    :* ' + productSummary(cart) + '\n' +
   '*' + String.fromCodePoint(0x1F194) + ' ID PLAYER :* `' + gameId + '`\n' +
   '*' + String.fromCodePoint(0x1F464) + ' NICKNAME  :* ' + nickname + '\n' +
   '*' + String.fromCodePoint(0x1F4B3) + ' BAYAR     :* ' + payment + '\n' +
@@ -921,5 +1096,442 @@ window.submitSellForm = function(event) {
   window.location.href = whatsappLink(whatsappText);
 };
 })();
+</script>
+<style>
+  .price-tile-order{width:100%;min-height:34px;margin-top:9px;padding:0 8px;border:1px solid var(--accent);border-radius:8px;background:transparent;color:var(--fg);font-size:11px;font-weight:800}.price-tile-order:hover{background:var(--accent-deep);border-color:var(--accent)}
+</style>
+<script>
+  (function(){
+    document.querySelectorAll('#productGrid [data-od-id^="product-package-"]').forEach(function(card){card.remove()});
+    const resultCount=document.getElementById('resultCount');if(resultCount)resultCount.textContent='4 produk';
+    const products=[
+      ['100M Voucher HGI (HU)','Rp 8.000'],['500M Voucher HGI (KUCING)','Rp 30.000'],['1B Voucher HGI (ZEUS)','Rp 58.000'],
+      ['2B Paket Hemat (ZEUS)','Rp 116.000'],['3B Paket Hemat (ZEUS)','Rp 174.000'],['4B Paket Hemat (ZEUS)','Rp 232.000'],['5B Paket Hemat (ZEUS)','Rp 290.000'],['6B Paket Hemat (ZEUS)','Rp 348.000'],['7B Paket Hemat (ZEUS)','Rp 406.000'],['8B Paket Hemat (ZEUS)','Rp 464.000'],['9B Paket Hemat (ZEUS)','Rp 522.000'],['10B Paket Hemat (ZEUS)','Rp 580.000']
+    ];
+    document.querySelectorAll('.price-tile').forEach(function(tile,index){
+      const item=products[index];if(!item)return;tile.dataset.orderName=item[0];tile.dataset.price=item[1];
+      const hiddenPrice=document.createElement('div');hiddenPrice.className='price';hiddenPrice.hidden=true;hiddenPrice.style.display='none';hiddenPrice.innerHTML='<strong>'+item[1]+'</strong>';tile.appendChild(hiddenPrice);
+      const button=document.createElement('button');button.type='button';button.className='price-tile-order';button.textContent='Pesan Sekarang';button.setAttribute('aria-label','Pesan sekarang '+item[0]);button.addEventListener('click',function(){window.openModal(item[0])});tile.appendChild(button);
+    });
+  })();
+</script>
+<style>
+  /* Desktop-only compact layout override. Mobile and product logic remain untouched. */
+  @media (min-width: 801px) {
+    body {
+      background-position: center top, center 82px;
+      background-size: auto, min(62vw, 760px) auto;
+    }
+
+    .shell {
+      max-width: 900px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .topbar {
+      height: 64px;
+    }
+
+    .hero {
+      min-height: 300px;
+      margin-top: 18px;
+      padding: 28px 30px 24px;
+      gap: 24px;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 4.8vw, 52px);
+      margin: 12px 0;
+    }
+
+    .hero p {
+      max-width: 450px;
+      margin: 14px 0 20px;
+    }
+
+    .hero-art {
+      min-height: 0;
+      align-self: center;
+    }
+
+    .hero-art .banner-slider {
+      min-height: 0;
+      height: auto;
+      aspect-ratio: 1944 / 809;
+    }
+
+    .payment-partners {
+      margin: 18px 0 28px;
+    }
+
+    .payment-partners-title {
+      margin-bottom: 12px;
+    }
+
+    .payment-partners-grid {
+      gap: 10px;
+    }
+
+    .payment-partner {
+      min-height: 96px;
+      gap: 7px;
+    }
+
+    .payment-partner img {
+      width: 48px;
+      height: 48px;
+    }
+
+    .search-row {
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .section {
+      padding: 22px 0;
+    }
+
+    .section-head {
+      margin-bottom: 12px;
+    }
+
+    .demo-activity {
+      margin-top: 16px;
+      padding: 10px 14px;
+      gap: 10px;
+    }
+
+    #products {
+      padding-top: 20px;
+      padding-bottom: 24px;
+    }
+
+    #products .grid {
+      gap: 12px;
+    }
+
+    #products .card {
+      padding: 10px;
+    }
+
+    #products .card-media {
+      height: 132px;
+    }
+  }
+</style>
+<style>
+  /* Responsive polish for the sell/bongkar panel and hero support copy. */
+  .sell-panel {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sell-copy,
+  .sell-form,
+  .sell-form label {
+    min-width: 0;
+  }
+
+  .sell-copy h2 {
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.05;
+  }
+
+  .sell-copy p {
+    line-height: 1.55;
+  }
+
+  .warning-note {
+    max-width: 100%;
+    line-height: 1.45;
+  }
+
+  .sell-form small,
+  .sell-message {
+    line-height: 1.45;
+  }
+
+  .sell-submit {
+    min-height: 46px;
+  }
+
+  .hero p {
+    width: auto !important;
+    height: auto !important;
+    max-width: 48ch !important;
+    font-size: 15px !important;
+    line-height: 1.58 !important;
+  }
+
+  @media (min-width: 801px) {
+    .sell-panel {
+      grid-template-columns: minmax(260px, .78fr) minmax(0, 1.22fr);
+      gap: 28px;
+      padding: 24px 26px;
+      align-items: start;
+    }
+
+    .sell-copy {
+      padding-top: 2px;
+    }
+
+    .sell-copy p {
+      max-width: 360px;
+    }
+
+    .sell-form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  @media (min-width: 481px) and (max-width: 800px) {
+    .sell-panel {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 22px 20px;
+    }
+
+    .sell-form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .hero p {
+      max-width: 56ch !important;
+      font-size: 14px !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .sell-panel {
+      display: block;
+      padding: 18px 14px;
+    }
+
+    .sell-copy {
+      margin-bottom: 18px;
+    }
+
+    .sell-copy p {
+      max-width: none;
+      font-size: 12px;
+    }
+
+    .sell-form {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .sell-form small,
+    .sell-message,
+    .sell-submit {
+      grid-column: auto;
+    }
+
+    .warning-note {
+      display: flex;
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 12px;
+      font-size: 11px;
+    }
+
+    .hero p {
+      max-width: none !important;
+      font-size: 13px !important;
+      line-height: 1.52 !important;
+    }
+  }
+</style>
+<style>
+  /* Keep the sell quantity stepper fully visible at tablet and desktop widths. */
+  .sell-amount-stepper {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .sell-amount-stepper input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sell-amount-stepper button {
+    width: 100%;
+    min-width: 42px;
+    flex: none;
+  }
+
+  .order-qty {
+    min-width: 104px;
+    justify-content: flex-end;
+  }
+
+  .order-qty button {
+    flex: 0 0 30px;
+  }
+
+  @media (min-width: 481px) {
+    .sell-form > label:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .sell-amount-stepper {
+      max-width: 420px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .sell-amount-stepper {
+      grid-template-columns: 42px minmax(0, 1fr) 42px;
+    }
+  }
+</style>
+<style>
+  /* Keep Paket Hemat CTA borders consistent with the white product-card buttons. */
+  .price-tile-order,
+  .price-tile-order:hover,
+  .price-tile-order:focus-visible {
+    border-color: rgba(255, 255, 255, .72);
+  }
+</style>
+<style>
+  /* Simplified visual labels for the first three products only. */
+  #productGrid > .card:nth-child(1) h3,
+  #productGrid > .card:nth-child(2) h3,
+  #productGrid > .card:nth-child(3) h3 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    font-size: 0;
+    line-height: 1;
+  }
+
+  #productGrid > .card:nth-child(1) h3::before,
+  #productGrid > .card:nth-child(2) h3::before,
+  #productGrid > .card:nth-child(3) h3::before {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+  }
+
+  #productGrid > .card:nth-child(1) h3::after,
+  #productGrid > .card:nth-child(2) h3::after,
+  #productGrid > .card:nth-child(3) h3::after {
+    color: var(--fg);
+    font: 900 20px/1 var(--display);
+    letter-spacing: -.04em;
+  }
+
+  #productGrid > .card:nth-child(1) h3::before { content: "HU"; }
+  #productGrid > .card:nth-child(1) h3::after { content: "100M"; }
+  #productGrid > .card:nth-child(2) h3::before { content: "KUCING"; }
+  #productGrid > .card:nth-child(2) h3::after { content: "500M"; }
+  #productGrid > .card:nth-child(3) h3::before { content: "ZEUS"; }
+  #productGrid > .card:nth-child(3) h3::after { content: "1B"; }
+
+  #productGrid > .card:nth-child(1) > .meta,
+  #productGrid > .card:nth-child(2) > .meta,
+  #productGrid > .card:nth-child(3) > .meta,
+  #productGrid > .card:nth-child(-n+3) .price > .meta {
+    display: none;
+  }
+</style>
+<style>
+  /* Hero title refinement: one compact label and a two-tone main promise. */
+  .hero > div:first-child > .eyebrow {
+    font-size: 0;
+    letter-spacing: .08em;
+  }
+
+  .hero > div:first-child > .eyebrow::after {
+    content: "Top Up Game HGI";
+    display: inline-block;
+    color: var(--accent);
+    font-size: clamp(15px, 1.8vw, 22px);
+    font-weight: 900;
+    letter-spacing: .04em;
+  }
+
+  .hero h1 {
+    font-size: 0 !important;
+  }
+
+  .hero h1 em {
+    display: none;
+  }
+
+  .hero h1::before,
+  .hero h1::after {
+    display: block;
+    font: 900 clamp(34px, 4.4vw, 52px)/.92 var(--display);
+    letter-spacing: -.055em;
+    white-space: nowrap;
+  }
+
+  .hero h1::before {
+    content: "kebutuhan game";
+    color: var(--fg);
+  }
+
+  .hero h1::after {
+    content: "dengan mudah.";
+    color: var(--accent);
+  }
+
+  @media (max-width: 800px) {
+    .hero h1::before,
+    .hero h1::after {
+      font-size: clamp(28px, 8vw, 42px);
+    }
+  }
+</style>
+<style>
+  /* Partner transaksi: white heading with smaller mobile/tablet marks. */
+  .payment-partners-title strong {
+    color: var(--fg);
+  }
+
+  @media (max-width: 800px) {
+    .payment-partner img {
+      width: 34px;
+      height: 34px;
+    }
+  }
+</style>
+<script>
+  (function () {
+    const loader = document.getElementById('siteLoader');
+    if (!loader) return;
+
+    const startedAt = performance.now();
+    const minimumDisplay = 2200;
+    let hidden = false;
+    const hideLoader = () => {
+      if (hidden) return;
+      hidden = true;
+      loader.classList.add('site-loader--hidden');
+      window.setTimeout(() => loader.remove(), 420);
+    };
+    const hideAfterMinimum = () => {
+      const remaining = Math.max(0, minimumDisplay - (performance.now() - startedAt));
+      window.setTimeout(hideLoader, remaining);
+    };
+
+    if (document.readyState === 'complete') {
+      hideAfterMinimum();
+    } else {
+      window.addEventListener('load', hideAfterMinimum, { once: true });
+    }
+
+    window.setTimeout(hideLoader, 5200);
+  })();
 </script>
 </body></html>
