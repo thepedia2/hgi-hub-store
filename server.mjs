@@ -497,6 +497,8 @@ const orderTotals = items => {
 };
 
 const PURCHASE_TERMS_VERSION = '2026-12-14';
+const PURCHASE_TERMS_WARNING =
+  'Selalu bijak saat bertransaksi. Periksa semua data dan jangan membayar sebelum admin mengonfirmasi.';
 
 app.post('/api/orders', async (req, res) => {
   const client = await pool.connect();
@@ -542,8 +544,9 @@ app.post('/api/orders', async (req, res) => {
       return res.status(400).json({
         code: 'PURCHASE_TERMS_REQUIRED',
         termsVersion: PURCHASE_TERMS_VERSION,
+        warning: PURCHASE_TERMS_WARNING,
         message:
-          'S&K pembelian wajib dibaca dan disetujui sebelum order diproses.'
+          `${PURCHASE_TERMS_WARNING} S&K pembelian wajib dibaca dan disetujui sebelum order diproses.`
       });
     }
 

@@ -1709,7 +1709,7 @@ window.submitSellForm = function(event) {
       const primary = document.querySelector('#modalBackdrop .modal > .primary');
       const record = document.getElementById('recordButton');
       if (title) title.textContent = 'S&K Pembelian';
-      if (copy) copy.innerHTML = '<strong>Tata cara pembelian:</strong><ol><li>Pilih produk dan jumlah item.</li><li>Periksa kembali ID player dan nickname.</li><li>Pastikan total harga dan metode pembayaran sudah benar.</li><li>Kirim pesanan ke WhatsApp admin.</li><li>Tunggu konfirmasi stok, harga akhir, dan instruksi pembayaran dari admin.</li></ol><p>Jangan melakukan pembayaran sebelum admin mengonfirmasi pesanan.</p>';
+      if (copy) copy.innerHTML = '<strong style="color:var(--warning)">WARNING!</strong> <span style="color:var(--fg);font-weight:800">Selalu bijak saat bertransaksi. Periksa semua data dan jangan membayar sebelum admin mengonfirmasi.</span><br><br><strong>Tata cara pembelian:</strong><ol><li>Pilih produk dan jumlah item.</li><li>Periksa kembali ID player dan nickname.</li><li>Pastikan total harga dan metode pembayaran sudah benar.</li><li>Kirim pesanan ke WhatsApp admin.</li><li>Tunggu konfirmasi stok, harga akhir, dan instruksi pembayaran dari admin.</li></ol><p>Jangan melakukan pembayaran sebelum admin mengonfirmasi pesanan.</p>';
       if (primary) primary.classList.add('hidden');
       if (record) record.classList.add('hidden');
     });
@@ -1722,7 +1722,7 @@ window.submitSellForm = function(event) {
 
     const terms = document.createElement('div');
     terms.className = 'purchase-terms';
-    terms.innerHTML = '<details><summary>S&K dan tata cara pembelian</summary><ul><li>Periksa produk dan jumlah item sebelum mengirim order.</li><li>Pastikan ID player dan nickname sudah benar; kesalahan data menjadi tanggung jawab pembeli.</li><li>Harga yang tampil adalah harga dasar. Admin akan mengonfirmasi stok dan total akhir melalui WhatsApp.</li><li>Jangan melakukan pembayaran sebelum mendapat konfirmasi admin.</li><li>Pesanan diproses setelah data dan pembayaran dikonfirmasi admin.</li></ul></details><label class="terms-check"><input id="orderTermsAccepted" type="checkbox" data-terms-version="' + purchaseTermsVersion + '"> Saya sudah memeriksa detail order dan menyetujui S&K pembelian.</label><p id="orderTermsMessage" class="form-message" role="alert" aria-live="polite"></p>';
+    terms.innerHTML = '<div class="terms-warning"><strong>WARNING!</strong><span>Selalu bijak saat bertransaksi. Periksa semua data dan jangan membayar sebelum admin mengonfirmasi.</span></div><details><summary>S&K dan tata cara pembelian</summary><ul><li>Periksa produk dan jumlah item sebelum mengirim order.</li><li>Pastikan ID player dan nickname sudah benar; kesalahan data menjadi tanggung jawab pembeli.</li><li>Harga yang tampil adalah harga dasar. Admin akan mengonfirmasi stok dan total akhir melalui WhatsApp.</li><li>Jangan melakukan pembayaran sebelum mendapat konfirmasi admin.</li><li>Pesanan diproses setelah data dan pembayaran dikonfirmasi admin.</li></ul></details><label class="terms-check"><input id="orderTermsAccepted" type="checkbox" data-terms-version="' + purchaseTermsVersion + '"> Saya sudah memeriksa detail order dan menyetujui S&K pembelian.</label><p id="orderTermsMessage" class="form-message" role="alert" aria-live="polite"></p>';
     builder.appendChild(terms);
   };
 
@@ -1744,5 +1744,92 @@ window.submitSellForm = function(event) {
   new MutationObserver(addPurchaseTerms).observe(document.body, { childList: true, subtree: true });
   addPurchaseTerms();
 </script>
-</body></html>
+<style>
+  @media (max-width: 800px) {
+    .topbar .status {
+      display: flex !important;
+      flex: 0 0 auto;
+      min-width: 44px;
+      justify-content: flex-end;
+      gap: 0;
+    }
+    .topbar .status > span { display: none !important; }
+    .topbar .avatar-trigger {
+      display: grid !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      width: 38px;
+      height: 38px;
+      margin-left: 8px;
+      color: var(--accent) !important;
+      flex: 0 0 38px;
+    }
+  }
+</style>
+<style>
+  /* Phone presentation: match the tall, readable reference layout. */
+  @media (max-width: 480px) {
+    .topbar.shell {
+      min-height: 76px;
+      height: auto;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    .brand-mark { width: 42px; height: 42px; }
+    .brand-name { font-size: 19px; }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 0;
+      margin-top: 20px;
+      padding: 30px 22px 22px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 10vw, 50px);
+      line-height: .95;
+      max-width: none;
+      margin: 12px 0 18px;
+    }
+    .hero p {
+      max-width: none;
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 0 0 20px;
+    }
+    .hero-actions { gap: 10px; }
+    .hero-actions > * { min-height: 48px; }
+    .hero-art {
+      width: 100%;
+      min-height: 0;
+      order: 2;
+    }
+    .hero-art .banner-slider {
+      min-height: 178px;
+      aspect-ratio: 1944 / 809;
+    }
+    .hero-art .banner-dots { bottom: 9px; }
+    .payment-partners-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .payment-partner { min-width: 0; padding: 10px 4px; }
+    .payment-partner span { font-size: 8px; }
+  }
+</style>
+<style>
+  .terms-warning {
+    display: grid;
+    gap: 3px;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--warning);
+    border-radius: 9px;
+    background: color-mix(in oklch, var(--warning) 12%, transparent);
+    color: var(--fg);
+    font-size: 12px;
+  }
+  .terms-warning strong { color: var(--warning); font-size: 11px; letter-spacing: .08em; }
+  .terms-warning span { line-height: 1.45; font-weight: 800; }
+</style>
+<style>
+  #modalBackdrop .modal-top .eyebrow { display: none; }
+</style>
 </body></html>
