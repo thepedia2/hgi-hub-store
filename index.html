@@ -1696,4 +1696,53 @@ window.submitSellForm = function(event) {
     renderAuth = window.renderAuth;
   })();
 </script>
+<script>
+  const termsButton = document.querySelector('[data-od-id="hero-browse"]');
+  if (termsButton) {
+    termsButton.textContent = 'S&K';
+    termsButton.href = '#products';
+    termsButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (typeof openModal === 'function') openModal('S&K Pembelian');
+      const title = document.getElementById('modalTitle');
+      const copy = document.getElementById('modalCopy');
+      const primary = document.querySelector('#modalBackdrop .modal > .primary');
+      const record = document.getElementById('recordButton');
+      if (title) title.textContent = 'S&K Pembelian';
+      if (copy) copy.innerHTML = '<strong>Tata cara pembelian:</strong><ol><li>Pilih produk dan jumlah item.</li><li>Periksa kembali ID player dan nickname.</li><li>Pastikan total harga dan metode pembayaran sudah benar.</li><li>Kirim pesanan ke WhatsApp admin.</li><li>Tunggu konfirmasi stok, harga akhir, dan instruksi pembayaran dari admin.</li></ol><p>Jangan melakukan pembayaran sebelum admin mengonfirmasi pesanan.</p>';
+      if (primary) primary.classList.add('hidden');
+      if (record) record.classList.add('hidden');
+    });
+  }
+
+  const purchaseTermsVersion = '2026-12-14';
+  const addPurchaseTerms = () => {
+    const builder = document.querySelector('.order-builder');
+    if (!builder || document.getElementById('orderTermsAccepted')) return;
+
+    const terms = document.createElement('div');
+    terms.className = 'purchase-terms';
+    terms.innerHTML = '<details><summary>S&K dan tata cara pembelian</summary><ul><li>Periksa produk dan jumlah item sebelum mengirim order.</li><li>Pastikan ID player dan nickname sudah benar; kesalahan data menjadi tanggung jawab pembeli.</li><li>Harga yang tampil adalah harga dasar. Admin akan mengonfirmasi stok dan total akhir melalui WhatsApp.</li><li>Jangan melakukan pembayaran sebelum mendapat konfirmasi admin.</li><li>Pesanan diproses setelah data dan pembayaran dikonfirmasi admin.</li></ul></details><label class="terms-check"><input id="orderTermsAccepted" type="checkbox" data-terms-version="' + purchaseTermsVersion + '"> Saya sudah memeriksa detail order dan menyetujui S&K pembelian.</label><p id="orderTermsMessage" class="form-message" role="alert" aria-live="polite"></p>';
+    builder.appendChild(terms);
+  };
+
+  const originalSubmitProductOrder = window.submitProductOrder;
+  if (typeof originalSubmitProductOrder === 'function') {
+    window.submitProductOrder = function () {
+      const terms = document.getElementById('orderTermsAccepted');
+      const message = document.getElementById('orderTermsMessage');
+      if (!terms || !terms.checked) {
+        if (message) message.textContent = 'Baca dan setujui S&K pembelian terlebih dahulu.';
+        terms?.focus();
+        return;
+      }
+      window.hgiPurchaseTerms = { accepted: true, version: terms.dataset.termsVersion };
+      return originalSubmitProductOrder.apply(this, arguments);
+    };
+  }
+
+  new MutationObserver(addPurchaseTerms).observe(document.body, { childList: true, subtree: true });
+  addPurchaseTerms();
+</script>
+</body></html>
 </body></html>

@@ -496,6 +496,8 @@ const orderTotals = items => {
   };
 };
 
+const PURCHASE_TERMS_VERSION = '2026-12-14';
+
 app.post('/api/orders', async (req, res) => {
   const client = await pool.connect();
 
@@ -512,6 +514,12 @@ app.post('/api/orders', async (req, res) => {
     const payment =
       String(req.body?.payment || '').trim();
 
+    const termsAccepted =
+      req.body?.termsAccepted === true;
+
+    const termsVersion =
+      String(req.body?.termsVersion || '').trim();
+
     const items = Array.isArray(req.body?.items)
       ? req.body.items
       : [];
@@ -527,6 +535,15 @@ app.post('/api/orders', async (req, res) => {
       return res.status(400).json({
         message:
           'ID game, nickname, dan pembayaran wajib diisi.'
+      });
+    }
+
+    if (!termsAccepted || termsVersion !== PURCHASE_TERMS_VERSION) {
+      return res.status(400).json({
+        code: 'PURCHASE_TERMS_REQUIRED',
+        termsVersion: PURCHASE_TERMS_VERSION,
+        message:
+          'S&K pembelian wajib dibaca dan disetujui sebelum order diproses.'
       });
     }
 
