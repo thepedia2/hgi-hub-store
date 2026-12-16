@@ -375,7 +375,7 @@ Pilih produk, tentukan jumlah, dan pesan dengan mudah melalui WhatsApp. Proses c
  Admin akan memverifikasi data dan mengonfirmasi harga sebelum transaksi dilanjutkan.</p><span class="sell-note"></span></div><form class="sell-form" onsubmit="submitSellForm(event)"><label>Jumlah chip yang dijual (dalam B)<input name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="Ketik 1, 2, 3, 4, atau 5" required=""></label><label>ID pengirim<input name="senderId" type="text" minlength="3" placeholder="Masukkan ID game" required=""></label><label>Bank / e-wallet penerima<select name="bank" required=""><option value="">Pilih bank atau e-wallet</option><option>BCA</option><option>BRI</option><option>BNI</option><option>Mandiri</option><option>BSI</option><option>BTN</option><option>CIMB Niaga</option><option>Danamon</option><option>PermataBank</option><option>SeaBank</option><option>Bank Jago</option><option>DANA</option><option>OVO</option><option>GoPay</option><option>ShopeePay</option><option>LinkAja</option><option>Sakuku</option><option>i.saku</option><option>Jenius</option><option>e-wallet lainnya</option><option>Bank lainnya</option></select></label><label>Nomor rekening / HP<input name="accountNumber" type="text" inputmode="numeric" pattern="[0-9]{6,25}" placeholder="Nomor rekening atau HP e-wallet" required=""></label><label>Atas nama rekening<input name="accountName" type="text" minlength="2" placeholder="Nama pemilik rekening" required=""></label><p id="sellMessage" class="sell-message" role="status" aria-live="polite"></p><small>Format data akan dikirim ke WhatsApp admin untuk konfirmasi.</small><button class="primary sell-submit" type="submit"><img class="wa-icon" src="whatsapp.png" width="64" height="64" alt="">Kirim Data ke WhatsApp</button></form></section>
   </main>
   <footer class="shell" data-od-id="footer"><span>© 2026 HGI Hub · Digital game marketplace</span><span>Instagram · WhatsApp Admin</span></footer>
-  <a class="wa-float" href="https://wa.me/6288707646282" target="_blank" rel="noopener" aria-label="Chat WhatsApp Admin">
+  <a class="wa-float" href="https://wa.me/6285124337297" target="_blank" rel="noopener" aria-label="Chat WhatsApp Admin">
   <img src="whatsapp.png" alt="WhatsApp">
   <span class="wa-online"></span>
 </a>
@@ -556,8 +556,8 @@ updateCart();
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
   return isMobile
-    ? 'https://wa.me/6288707646282?text=' + encoded
-    : 'https://web.whatsapp.com/send?phone=6288707646282&text=' + encoded;
+    ? 'https://wa.me/6285124337297?text=' + encoded
+    : 'https://web.whatsapp.com/send?phone=6285124337297&text=' + encoded;
 };
       window.submitProductOrder=function(){
         const gameId=document.getElementById('orderGameId')?.value.trim(),nickname=document.getElementById('orderNickname')?.value.trim(),payment=document.getElementById('orderPayment')?.value,name=window.hgiCurrentProduct,items=Object.entries(window.hgiOrderCart||{}).filter(([,quantity])=>quantity>0);
@@ -771,15 +771,15 @@ window.location.href = whatsappLink(whatsappText);
     const productSummary=cart=>Object.entries(cart||{}).filter(([,quantity])=>quantity>0).sort(([a],[b])=>({ '1B Voucher HGI (ZEUS)':1,'500M Voucher HGI (KUCING)':2,'100M Voucher HGI (HU)':3 }[a]||99)-({ '1B Voucher HGI (ZEUS)':1,'500M Voucher HGI (KUCING)':2,'100M Voucher HGI (HU)':3 }[b]||99)).map(([product,quantity])=>{const packageName=product.match(/^(\d+(?:\.\d+)?B) Paket Hemat \(([^)]+)\)$/);if(packageName)return (quantity>1?quantity+' x ':'')+packageName[1]+' Paket Hemat ('+packageName[2]+')';const label=({'1B Voucher HGI (ZEUS)':'ZEUS','500M Voucher HGI (KUCING)':'KUCING','100M Voucher HGI (HU)':'HU'}[product]||product);return quantity+' '+label}).join(', ');
     const totalLabel=(cart,package17B)=>{if(package17B)return '1.7B';const totalM=(cart['100M Voucher HGI (HU)']||0)*100+(cart['500M Voucher HGI (KUCING)']||0)*500+(cart['1B Voucher HGI (ZEUS)']||0)*1000;if(totalM>=1000)return `${(totalM/1000).toFixed(1).replace(/\.0$/,'')}B`;return `${totalM}M`};
 const sendToAdmin=text=>{
-  window.location.href='https://web.whatsapp.com/send?phone=6288707646282&text='+encodeURIComponent(whatsappText);
+  window.location.href='https://web.whatsapp.com/send?phone=6285124337297&text='+encodeURIComponent(whatsappText);
 };
 const whatsappLink = text => {
   const encoded = encodeURIComponent(text);
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
   return isMobile
-    ? 'https://wa.me/6288707646282?text=' + encoded
-    : 'https://web.whatsapp.com/send?phone=6288707646282&text=' + encoded;
+    ? 'https://wa.me/6285124337297?text=' + encoded
+    : 'https://web.whatsapp.com/send?phone=6285124337297&text=' + encoded;
 };
   window.submitProductOrder=function(){
   const gameId=document.getElementById('orderGameId')?.value.trim();
@@ -927,7 +927,7 @@ window.location.href = whatsappLink(whatsappText);
       if(!Number.isInteger(amountB)||amountB<1||amountB>5){message.textContent='Isi nominal dengan angka 1 sampai 5B.';form.amount.focus();return}
       const text=`\u{1F4B8} SELL \u2022 HGI HUB\n\nHalo Admin HGI Hub \u{1F514}\n\nSaya ingin menjual chip HGI.\n\n${divider}\n\u{1F514} DETAIL TRANSAKSI\n${divider}\n\nKode Transaksi : #${transactionCode()}\nGame           : Higgs Games\nJumlah Chip    : ${amountB}B\nHarga Jual     : Mohon konfirmasi admin\n\n${divider}\n\u{1F464} DATA PENJUAL\n${divider}\n\nID Player      : ${form.senderId.value.trim()}\n\n${divider}\n\u{1F4B3} PEMBAYARAN\n${divider}\n\nBank / E-wallet: ${form.bank.value}\nNomor Rekening : ${form.accountNumber.value.trim()}\nAtas Nama      : ${form.accountName.value.trim()}\n\n${divider}\n\nMohon dicek harga dan diproses. Terima kasih. \u{1F64F}\n\nHGI Hub \u2022 Layanan Jual Beli Chip Game`;
       message.textContent='Data penjualan siap dikirim ke WhatsApp.';
-window.location.href='https://web.whatsapp.com/send?phone=6288707646282&text='+encodeURIComponent(whatsappText);    };
+window.location.href='https://web.whatsapp.com/send?phone=6285124337297&text='+encodeURIComponent(whatsappText);    };
   })();
 </script>
 <script>
@@ -935,7 +935,7 @@ window.location.href='https://web.whatsapp.com/send?phone=6288707646282&text='+e
     const baseOpenModal=window.openModal;
     window.openAdminWhatsApp=function(){
       const text='Halo Admin HGI Hub, saya ingin bertanya tentang stok, harga, dan transaksi chip game.';
-      window.location.href='https://wa.me/6288707646282?text='+encodeURIComponent(text);
+      window.location.href='https://wa.me/6285124337297?text='+encodeURIComponent(text);
     };
     window.openModal=function(name){
       baseOpenModal(name);
@@ -987,7 +987,7 @@ window.location.href='https://web.whatsapp.com/send?phone=6288707646282&text='+e
       if(!Number.isInteger(amountB)||amountB<10){message.textContent='Jumlah penjualan minimal 10B .';form.amount.focus();return}
       const text='[SELL] - HGI HUB\n\nHalo Admin HGI Hub\n\nMohon diproses penjualan voucher.\n\n━━━━━━━━━━━━━━━━\n[DETAIL TRANSAKSI]\n━━━━━━━━━━━━━━━━\n\nKode Transaksi : #'+Math.random().toString(36).slice(2,8).toUpperCase()+'\nGame           : Higgs Games\nJumlah Kartu    : '+amountB+'B\nHarga Jual     : Mohon konfirmasi admin\n\n━━━━━━━━━━━━━━━━\n[DATA PENJUAL]\n━━━━━━━━━━━━━━━━\n\nID Player         : '+form.senderId.value.trim()+'\n\n━━━━━━━━━━━━━━━━\n[PEMBAYARAN]\n━━━━━━━━━━━━━━━━\n\nBank / E-wallet: '+form.bank.value+'\nNomor Rekening : '+form.accountNumber.value.trim()+'\nAtas Nama      : '+form.accountName.value.trim()+'\n\n━━━━━━━━━━━━━━━━\n\nMohon dicek harga dan diproses. Terima kasih.\n\nHGI Hub - Layanan Top Up Game';
       message.textContent='Data penjualan siap dikirim ke WhatsApp.';
-window.location.href='https://web.whatsapp.com/send?phone=6288707646282&text='+encodeURIComponent(whatsappText);    };
+window.location.href='https://web.whatsapp.com/send?phone=6285124337297&text='+encodeURIComponent(whatsappText);    };
   })();
 </script>
 
@@ -1055,8 +1055,8 @@ window.location.href='https://web.whatsapp.com/send?phone=6288707646282&text='+e
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
   return isMobile
-    ? 'https://wa.me/6288707646282?text=' + encoded
-    : 'https://web.whatsapp.com/send?phone=6288707646282&text=' + encoded;
+    ? 'https://wa.me/6285124337297?text=' + encoded
+    : 'https://web.whatsapp.com/send?phone=6285124337297&text=' + encoded;
 };
   
 window.submitSellForm = function(event) {
